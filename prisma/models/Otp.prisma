@@ -1,0 +1,36 @@
+model Otp {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String?    @db.Uuid
+  phone        String?
+  email        String?
+  otp_hash     String     @db.Text
+  channel      OtpChannel
+  type         OtpType
+  expires_at   DateTime
+  consumed_at  DateTime?
+  resend_count Int        @default(0)
+  verify_count Int        @default(0)
+  created_at   DateTime   @default(now())
+  updated_at   DateTime   @updatedAt
+
+  User User? @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+  @@index([phone])
+  @@index([email])
+  @@map("otp_master")
+}
+
+enum OtpType {
+  REGISTER
+  LOGIN
+  FORGOT_PASSWORD
+  VERIFY_EMAIL
+  VERIFY_PHONE
+}
+
+enum OtpChannel {
+  SMS
+  EMAIL
+  WHATSAPP
+}

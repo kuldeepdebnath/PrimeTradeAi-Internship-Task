@@ -1,0 +1,15 @@
+model OptionDefinition {
+    id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    name               String   @unique
+    display_name       String
+    metadata_schema_id String   @db.Uuid
+    display_overrides  Json     @default("{}")
+    created_at         DateTime @default(now())
+    updated_at         DateTime @updatedAt
+
+    // Relations
+    metadataSchema MetadataSchema? @relation(fields: [metadata_schema_id], references: [id])
+    optionValues   OptionValue[]
+
+    @@map("option_definitions")
+}

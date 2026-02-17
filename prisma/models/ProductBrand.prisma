@@ -1,0 +1,13 @@
+model ProductBrand {
+    id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    product_id String   @db.Uuid
+    brand_id   String   @db.Uuid
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    // Relations
+    product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+    brand   Brand   @relation(fields: [brand_id], references: [id], onDelete: Cascade)
+
+    @@map("product_brands")
+}

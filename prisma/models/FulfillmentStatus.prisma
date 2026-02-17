@@ -1,0 +1,7 @@
+enum FulfillmentStatus {
+    UNFULFILLED
+    PROCESSING
+    SHIPPED
+    DELIVERED
+    CANCELLED
+}

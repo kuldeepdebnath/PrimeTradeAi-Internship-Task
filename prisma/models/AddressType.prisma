@@ -1,0 +1,6 @@
+enum AddressType {
+    HOME
+    WORK
+    OTHER
+    BRAND_LOC_PICKUP
+}

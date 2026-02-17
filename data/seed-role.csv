@@ -1,0 +1,6 @@
+id,name,code,description,is_sys_default
+ad2bcfc8-2e97-42a6-bc92-bf9ec8aeca06,Admin,admin,"Full access to the system. Manages users, products, orders, settings, etc.",true
+4a794f2b-dc37-485a-ab8e-263b174843fe,Seller,seller,"Can create and manage their own products, view and fulfill orders related to them.",true
+3ce08642-3192-4d00-ab49-7a1713625114,Customer,customer,"Can browse products, place orders, and manage their own account.",true
+566d47c2-fda4-4b3c-98a1-12e9664bedbb,Manager,manager,"Manages product catalog, categories, and can oversee orders but not system-level settings.",true
+f84eb537-bc4a-4b0b-ab59-fc4047610415,Support,support,"Handles customer service requests, can view orders and user details but not manage products.",true

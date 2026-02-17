@@ -1,0 +1,25 @@
+model BrandAddress {
+    id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+    // Custom fields needed for Shiprocket
+    name  String
+    email String
+    phone String
+
+    // FK relations
+    brand_id                      String  @db.Uuid
+    address_id                    String  @db.Uuid
+    shiprocket_shipment_pickup_id String? @unique @db.Uuid
+
+    brand   Brand         @relation(fields: [brand_id], references: [id])
+    address AddressMaster @relation(fields: [address_id], references: [id])
+
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    @@unique([brand_id, address_id])
+    @@index([brand_id])
+    @@index([address_id])
+    @@index([shiprocket_shipment_pickup_id])
+    @@map("brand_address")
+}

@@ -1,0 +1,19 @@
+model Media {
+    id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    file_name  String?
+    url        String
+    mime_type  String?
+    width      Int?
+    height     Int?
+    size_bytes BigInt?
+    metadata   Json?    @default("{}")
+    is_deleted Boolean  @default(false)
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    // Relations
+    variants    MediaVariant[]
+    attachments MediaAttachment[]
+
+    @@map("media_masters")
+}

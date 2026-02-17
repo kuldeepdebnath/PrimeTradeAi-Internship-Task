@@ -1,0 +1,14 @@
+model VariantOptionValue {
+    id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    product_variant_id String   @db.Uuid
+    option_value_id    String   @db.Uuid
+    created_at         DateTime @default(now())
+    updated_at         DateTime @updatedAt
+
+    // Relations
+    variant     ProductVariant @relation(fields: [product_variant_id], references: [id], onDelete: Cascade)
+    optionValue OptionValue    @relation(fields: [option_value_id], references: [id], onDelete: Cascade)
+
+    @@index([product_variant_id, option_value_id])
+    @@map("variant_option_values")
+}

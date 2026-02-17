@@ -1,0 +1,23 @@
+enum UnitType {
+    weight
+    length
+    volume
+    area
+}
+
+model Unit {
+    id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    type              UnitType
+    code              String   @unique
+    name              String
+    base_code         String
+    conversion_factor Float
+
+    // Relations
+    weightVariants ProductVariant[] @relation("WeightUnit")
+    lengthVariants ProductVariant[] @relation("LengthUnit")
+    widthVariants  ProductVariant[] @relation("WidthUnit")
+    heightVariants ProductVariant[] @relation("HeightUnit")
+
+    @@map("units")
+}

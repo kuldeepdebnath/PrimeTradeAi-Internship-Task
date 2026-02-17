@@ -1,0 +1,115 @@
+id,name,display_name,description,schema
+d0c5081a-0ce4-4a89-b812-31f21e6c25f5,color_schema,Color Schema,Defines color metadata with HEX value and optional name.,"{
+      ""fields"": [
+        {
+          ""name"": ""hex"",
+          ""label"": ""Color (HEX)"",
+          ""type"": ""string"",
+          ""required"": true,
+          ""pattern"": ""^#[0-9A-Fa-f]{6}$""
+        },
+        {
+          ""name"": ""label"",
+          ""label"": ""Color Name"",
+          ""type"": ""string"",
+          ""required"": false
+        }
+      ]
+}"
+876b0b08-f1d3-4f69-a8b1-f2ec4ddadde3,size_schema,Size Schema,Defines size metadata for apparel or products with size variations.,"{
+      ""fields"": [
+        {
+          ""name"": ""label"",
+          ""label"": ""Size Label"",
+          ""type"": ""string"",
+          ""required"": true
+        },
+        {
+          ""name"": ""measurement"",
+          ""label"": ""Measurement"",
+          ""type"": ""number"",
+          ""required"": false
+        },
+        {
+          ""name"": ""unit"",
+          ""label"": ""Unit"",
+          ""type"": ""reference"",
+          ""required"": false,
+          ""ref_table"": ""units"",
+          ""ref_display_field"": ""code"",
+          ""ref_filter"": {
+            ""type"": ""length""
+          }
+        }
+      ]
+    }"
+e493f94b-f8ba-417f-bc5c-0a93600ad8c5,weight_schema,Weight Schema,Defines weight metadata for products with weight variations.,"{
+      ""fields"": [
+        {
+          ""name"": ""weight"",
+          ""label"": ""Weight"",
+          ""type"": ""number"",
+          ""required"": true
+        },
+        {
+          ""name"": ""unit"",
+          ""label"": ""Unit"",
+          ""type"": ""reference"",
+          ""required"": true,
+          ""ref_table"": ""units"",
+          ""ref_display_field"": ""code"",
+          ""ref_filter"": {
+            ""type"": ""weight""
+          }
+        }
+      ]
+    }"
+a05329a8-792e-4da3-b51e-e451b71cebf8,dimension_schema,Dimension Schema,"Defines dimensions for products (length, width, height).","{
+      ""fields"": [
+        {
+          ""name"": ""length"",
+          ""label"": ""Length"",
+          ""type"": ""number"",
+          ""required"": true
+        },
+        {
+          ""name"": ""width"",
+          ""label"": ""Width"",
+          ""type"": ""number"",
+          ""required"": true
+        },
+        {
+          ""name"": ""height"",
+          ""label"": ""Height"",
+          ""type"": ""number"",
+          ""required"": true
+        },
+        {
+          ""name"": ""unit"",
+          ""label"": ""Unit"",
+          ""type"": ""reference"",
+          ""required"": true,
+          ""ref_table"": ""units"",
+          ""ref_display_field"": ""code"",
+          ""ref_filter"": {
+            ""type"": ""length""
+          }
+        }
+      ]
+    }"
+1ab197e3-a045-4087-b74e-9f79453c340e,material_schema,Material Schema,Defines the material composition of a product.,"{
+      ""fields"": [
+        {
+          ""name"": ""label"",
+          ""label"": ""Material Name"",
+          ""type"": ""string"",
+          ""required"": true
+        },
+        {
+          ""name"": ""percentage"",
+          ""label"": ""Percentage Composition"",
+          ""type"": ""number"",
+          ""required"": false
+        }
+      ]
+    }"

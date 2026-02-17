@@ -1,0 +1,14 @@
+model Role {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String           @db.VarChar(255)
+  code           String           @unique
+  description    String?          @db.VarChar(255)
+  is_sys_default Boolean          @default(false) // in seeder, we will create some default roles like admin, user etc.
+  is_active      Boolean          @default(true)
+  created_at     DateTime         @default(now())
+  updated_at     DateTime         @updatedAt
+  UserRole       UserRole[]
+  permissions    RolePermission[]
+
+  @@map("roles")
+}

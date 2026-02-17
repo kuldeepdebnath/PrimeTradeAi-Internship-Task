@@ -1,0 +1,19 @@
+model UserAddress {
+    id         String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    user_id    String @db.Uuid
+    address_id String @unique @db.Uuid
+
+    // contact person information
+    name       String
+    phone      String
+    is_default Boolean @default(false)
+
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    user    User           @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    address AddressMaster? @relation(fields: [address_id], references: [id], onDelete: Cascade)
+
+    @@unique([user_id, address_id])
+    @@map("user_addresses")
+}

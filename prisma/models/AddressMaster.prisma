@@ -1,0 +1,25 @@
+model AddressMaster {
+    id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    address_type AddressType
+    custom_label String?
+
+    country       String
+    state         String
+    city          String
+    pincode       String
+    address_line1 String
+    address_line2 String?
+    landmark      String?
+
+    latitude  Float?
+    longitude Float?
+
+    is_active  Boolean  @default(true)
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    userAddresses  UserAddress?
+    brandAddresses BrandAddress[]
+
+    @@map("address_master")
+}

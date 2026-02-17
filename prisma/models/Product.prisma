@@ -1,0 +1,18 @@
+model Product {
+    id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    title       String
+    slug        String   @unique
+    description String?
+    is_active   Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    // Relations
+    brands     ProductBrand[]
+    categories ProductCategory[]
+    tags       ProductTag[]
+    variants   ProductVariant[]
+    media      MediaAttachment[]
+
+    @@map("products")
+}

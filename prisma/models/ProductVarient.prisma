@@ -1,0 +1,37 @@
+model ProductVariant {
+    id                 String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    product_id         String   @db.Uuid
+    sku                String   @unique
+    price              Float
+    compare_at_price   Float?
+    stock_quantity     Int      @default(0)
+    reserved_quantity  Int      @default(0)
+    is_default         Boolean  @default(false)
+    barcode            String?
+    weight_value       Float?
+    weight_unit_id     String?  @db.Uuid
+    length_value       Float?
+    length_unit_id     String?  @db.Uuid
+    width_value        Float?
+    width_unit_id      String?  @db.Uuid
+    height_value       Float?
+    height_unit_id     String?  @db.Uuid
+    package_dimensions Json?
+    is_active          Boolean  @default(true)
+    is_returnable      Boolean  @default(true)
+    return_in_days     Int?     @default(7)
+    created_at         DateTime @default(now())
+    updated_at         DateTime @updatedAt
+
+    // Relation
+    weightUnit     Unit?                @relation("WeightUnit", fields: [weight_unit_id], references: [id])
+    lengthUnit     Unit?                @relation("LengthUnit", fields: [length_unit_id], references: [id])
+    widthUnit      Unit?                @relation("WidthUnit", fields: [width_unit_id], references: [id])
+    heightUnit     Unit?                @relation("HeightUnit", fields: [height_unit_id], references: [id])
+    product        Product              @relation(fields: [product_id], references: [id], onDelete: Cascade)
+    variantOptions VariantOptionValue[]
+    media          MediaAttachment[]
+
+    @@index([product_id, sku])
+    @@map("product_variants")
+}

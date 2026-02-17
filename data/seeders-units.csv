@@ -1,0 +1,21 @@
+id,type,code,name,base_code,conversion_factor
+f712fae0-ea80-4a47-acec-e2f6093504a9,weight,kg,Kilogram,kg,1
+c9385f47-76e0-432e-aca9-78355a9245f1,weight,g,Gram,kg,0.001
+ac75caa6-0109-4421-8bd9-62ca7b7d46a3,weight,mg,Milligram,kg,0.000001
+64e93cd7-b6b8-4d1e-99af-4b3ef3e3ef9b,weight,lb,Pound,kg,0.453592
+6854cde5-9a53-42fa-ad2a-90740ec3583b,weight,oz,Ounce,kg,0.0283495
+06f5b7ee-a7e8-4836-8168-8c7056e275ca,length,m,Meter,cm,100
+8a17f86f-f3d0-4f69-8deb-a4655db47165,length,cm,Centimeter,cm,1
+a3d95b49-bd0c-451a-907b-24a2a5a3675a,length,mm,Millimeter,cm,0.1
+11711524-f0cb-486c-a1a6-69f3acc033e4,length,inch,Inch,cm,2.54
+003e20f8-2c67-4d51-ae2e-e2d28de18958,length,ft,Foot,cm,30.48
+210196c3-3162-47e9-8553-78bb5e1a46c8,volume,l,Litre,l,1
+cb1b2a58-2a8d-4f15-9405-7495cf686fc8,volume,ml,Millilitre,l,1000
+34c3e498-e6e0-484c-99f7-22c276433c69,volume,cl,Centilitre,l,100
+39172a08-0446-4d68-9478-d0efe8c6f013,volume,gal,Gallon,l,0.264172
+86b649cc-6ece-49d1-bf08-0b6edf7eec96,volume,m3,Cubic Meter,l,0.001
+78378f8b-3a39-4563-940c-40aae9c791cd,area,m2,Square Meter,m2,1
+878c9899-4f32-4753-9cc0-f5728d262422,area,cm2,Square Centimeter,m2,10000
+7f94ea9a-45a2-47d5-a5cc-c9462b2137d7,area,mm2,Square Millimeter,m2,1000000
+9e8e0e15-7217-4847-a190-fb6961934593,area,ft2,Square Foot,m2,10.7639
+0b9b5b1e-1624-4b78-adfd-f1740d06eab8,area,in2,Square Inch,m2,1550

@@ -1,0 +1,23 @@
+model Category {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parent_id     String?  @db.Uuid
+  depth         BigInt   @default(0) @db.BigInt
+  name          String
+  slug          String   @unique
+  description   String?
+  is_active     Boolean  @default(true)
+  is_featured   Boolean  @default(false)
+  show_in_nav   Boolean  @default(false)
+  display_order Int      @default(0)
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  // Self-relation
+  parent   Category?  @relation("CategoryToParent", fields: [parent_id], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryToParent")
+
+  // Relations
+  products ProductCategory[]
+
+  @@map("categories")
+}

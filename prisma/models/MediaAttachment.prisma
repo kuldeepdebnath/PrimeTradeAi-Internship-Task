@@ -1,0 +1,18 @@
+model MediaAttachment {
+    id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    media_id      String   @db.Uuid
+    product_id    String?  @db.Uuid
+    variant_id    String?  @db.Uuid
+    display_order Int?     @default(0)
+    is_primary    Boolean  @default(false)
+    created_at    DateTime @default(now())
+    updated_at    DateTime @updatedAt
+
+    // Relations
+    media   Media           @relation(fields: [media_id], references: [id], onDelete: Cascade)
+    product Product?        @relation(fields: [product_id], references: [id], onDelete: Cascade)
+    variant ProductVariant? @relation(fields: [variant_id], references: [id], onDelete: Cascade)
+
+    @@index([product_id, variant_id])
+    @@map("media_attachments")
+}

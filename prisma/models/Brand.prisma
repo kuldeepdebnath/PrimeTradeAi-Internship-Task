@@ -1,0 +1,15 @@
+model Brand {
+    id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    name        String
+    slug        String   @unique
+    description String?
+    is_active   Boolean  @default(true)
+    created_at  DateTime @default(now())
+    updated_at  DateTime @updatedAt
+
+    // Relations
+    brand_products ProductBrand[]
+    brand_address  BrandAddress[]
+
+    @@map("brands")
+}

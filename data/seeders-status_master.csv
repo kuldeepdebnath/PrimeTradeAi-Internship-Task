@@ -1,0 +1,6 @@
+id,domain,code,label,description,color
+d3fd1cfc-502b-48f9-9bea-8b13f14deee4,cart,active,Active,Single cart active for an user,
+399b8efa-5c96-4ac9-975e-d8821f77f2b2,cart,completed,Completed,Cart transaction is done,
+70fbc25c-ffdb-47de-9a88-7e79b69517c7,cart,expired,Expired,Cart items stays for long time unused,
+0fe2336c-b3c0-407e-8da4-02bb0c2f35eb,cart,merged,Merged,when guest add items to cart and then register to make it a solid cart,
+e207de99-db9a-444c-b309-752b2b6aebe5,cart,inuse,In Use,when a user will start checkout process,

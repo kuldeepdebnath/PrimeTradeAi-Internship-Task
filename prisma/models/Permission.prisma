@@ -1,0 +1,15 @@
+model Permission {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  group_id    String   @db.Uuid
+  name        String   @db.VarChar(255)
+  code        String   @unique
+  description String?  @db.VarChar()
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  group PermissionGroup  @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  roles RolePermission[]
+
+  @@map("permissions")
+}

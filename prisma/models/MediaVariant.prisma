@@ -1,0 +1,23 @@
+enum MediaVariantType {
+    thumbnail
+    medium
+    large
+    banner
+    product
+}
+
+model MediaVariant {
+    id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    media_id    String           @db.Uuid
+    variant_key MediaVariantType
+    url         String
+    width       Int?
+    height      Int?
+    size_bytes  BigInt?
+    metadata    Json?            @default("{}")
+    created_at  DateTime         @default(now())
+
+    media Media @relation(fields: [media_id], references: [id], onDelete: Cascade)
+
+    @@map("media_variants")
+}

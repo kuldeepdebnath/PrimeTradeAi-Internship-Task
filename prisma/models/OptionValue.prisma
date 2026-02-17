@@ -1,0 +1,17 @@
+model OptionValue {
+    id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    option_definition_id String   @db.Uuid
+    value                String
+    code                 String
+    metadata             Json     @default("{}")
+    is_active            Boolean  @default(true)
+    created_at           DateTime @default(now())
+    updated_at           DateTime @updatedAt
+
+    // Relations
+    optionDefinition OptionDefinition     @relation(fields: [option_definition_id], references: [id])
+    variantValues    VariantOptionValue[]
+
+    @@unique([option_definition_id, value, code])
+    @@map("option_values")
+}

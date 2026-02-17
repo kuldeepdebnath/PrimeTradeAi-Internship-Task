@@ -1,0 +1,10 @@
+model PermissionGroup {
+    id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    name        String  @db.VarChar(255)
+    code        String  @unique
+    description String? @db.VarChar(255)
+
+    permissions Permission[]
+
+    @@map("permission_groups")
+}

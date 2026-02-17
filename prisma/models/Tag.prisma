@@ -1,0 +1,24 @@
+enum TagType {
+    marketing
+    feature
+    pricing
+    availability
+    seo
+    custom
+}
+
+model Tag {
+    id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+    name       String   @unique
+    type       TagType  @default(feature)
+    color      String?
+    priority   Int?
+    created_at DateTime @default(now())
+    updated_at DateTime @updatedAt
+
+    // Relation
+    products ProductTag[]
+    config   TagConfig?
+
+    @@map("tags")
+}

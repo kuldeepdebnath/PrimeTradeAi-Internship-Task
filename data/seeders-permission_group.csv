@@ -1,0 +1,15 @@
+id,name,code,description
+286ef0e0-d4e6-4e00-9b3f-bae91c31bc75,User,user,"Permissions related to managing users (e.g., create, update, delete, view)."
+5feaf526-0650-477b-8de9-e0ca80d23c6c,Role,role,Permissions for role management and assignments.
+aeb54984-cc7b-499d-84d9-a37539815327,Permission,permission,Permissions for managing permissions and groups.
+b7865087-24e4-4590-8ba2-5f247a3c8761,Product,product,"Permissions for managing products (create, edit, delete, list, view)."
+fedc2f36-0565-49db-96eb-71b87a401217,Category,category,Permissions related to product categories.
+292f04dc-9574-4a65-a67c-058dbfcf493c,Option,option,Permission related to product options/attributes
+1be3358e-9cca-4d4c-a31c-c648922157ad,Order,order,"Permissions for order lifecycle (view, update status, cancel)."
+19b990c0-a655-4e45-a509-bbaf66bf9e68,Payment,payment,Permissions for handling and viewing payments.
+bc7f5b31-66ba-473c-93c0-dd324374af5f,Shipment,shipment,"Permissions for shipping, delivery, and logistics."
+f0f8b447-53d1-4521-b985-cc28f67a250a,Inventory,inventory,Permissions for managing stock levels.
+5951f197-33c2-40be-9189-591d43a68817,Review,review,Permissions for managing product reviews and ratings.
+b219382e-b1d0-4b41-9845-b5ed2c63ef49,Coupon,coupon,"Permissions for managing discounts, coupons, and offers."
+e28dce2d-6483-44b5-8431-b715987fd575,Setting,setting,Permissions for system-wide or shop-wide settings.
+84d97ec7-1827-493f-b97b-91f141e68ef6,Tag,tag,permission to manage tags
