@@ -1,0 +1,1226 @@
+{
+  "info": {
+    "_postman_id": "5ee8d744-94d1-4c37-b50a-9a51a691288c",
+    "name": "Task",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26811075",
+    "_collection_link": "https://go.postman.co/collection/26811075-5ee8d744-94d1-4c37-b50a-9a51a691288c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"hudinigosh@gmail.com\",\n    // \"password\": \"Admin@123\",\n    \"is_remember\": true,\n    // \"method\": \"PASSWORD\",\n    \"method\": \"OTP\",\n    \"type\": \"LOGIN\",\n    \"channel\": \"EMAIL\",\n    \"otp\": \"HV8ARS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/auth/login",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "{\n\n\"email\": \"[admin@example.com](https://mailto:admin@example.com)\",\n\n\"password\": \"Admin@123\",\n\n\"is_remember\": true,\n\n\"method\": \"OTP\",\n\n\"type\": \"LOGIN\",\n\n\"channel\": \"EMAIL\", \"otp\": \"XXXXXX\"\n\n}\n\n1. The method is only two parameter \"OTP\", \"PASSWORD\""
+          },
+          "response": []
+        },
+        {
+          "name": "register user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"first_name\": \"Sourav\",\n    \"last_name\": \"Ghosh\",\n    \"phone\": \"9382276557\",\n    \"email\": \"hudinigosh@gmail.com\",\n    \"type\": \"REGISTER\",\n    \"channel\": \"EMAIL\",\n    \"otp\": \"UDWWG0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/auth/register",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "send otp",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"hudinigosh@gmail.com\",\n    \"type\": \"REGISTER\",\n    // \"type\": \"LOGIN\",\n    \"channel\": \"EMAIL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/auth/send-otp",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "auth",
+                "send-otp"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "item": [
+        {
+          "name": "category",
+          "item": [
+            {
+              "name": "get all category",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{host}}/product/category",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "category-tree",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/category/tree",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category",
+                    "tree"
+                  ],
+                  "query": [
+                    {
+                      "key": "parent_id",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create category without parent",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Woman\",\n    \"slug\": \"women\",\n    \"description\": \"Women's products\",\n    \"parent_id\": null,\n    \"show_in_nav\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/category",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "create category without parent",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"Mens\",\n    \"slug\": \"/mens\",\n    \"description\": \"Mens products\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/product/category",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "product",
+                        "category"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"message\": \"Category created successfully.\",\n    \"data\": {\n        \"category\": {\n            \"id\": \"6573758e-65f0-4250-b347-4b49c15549d9\",\n            \"parent_id\": null,\n            \"depth\": \"0\",\n            \"name\": \"Mens\",\n            \"slug\": \"/mens\",\n            \"description\": \"Mens products\",\n            \"is_active\": true,\n            \"created_at\": \"2025-10-05T19:46:33.550Z\",\n            \"updated_at\": \"2025-10-05T19:46:33.550Z\"\n        }\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "create category with parent",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Mens Pants\",\n    \"slug\": \"/mens-pants\",\n    \"description\": \"Mens Pants\",\n    \"parent_id\": \"6573758e-65f0-4250-b347-4b49c15549d9\",\n    \"show_in_nav\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/category",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update category",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Mens T-Shirt\",\n    \"slug\": \"/mens-t-shirt\",\n    \"description\": \"Mens T\",\n    \"parent_id\": \"cb8c5076-1f8e-4e25-a07c-5b9f6d350ae9\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/category/{{category_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category",
+                    "{{category_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete category",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/category/{{category_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category",
+                    "{{category_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "category wise products",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/category/with-products?category_ids=5e5c22c2-b7e1-4551-be9f-fa11428c7460",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "category",
+                    "with-products"
+                  ],
+                  "query": [
+                    {
+                      "key": "category_ids",
+                      "value": "5e5c22c2-b7e1-4551-be9f-fa11428c7460"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "item": [
+            {
+              "name": "all options",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/option-defination",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-defination"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "individual option defenitation details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/option-defination/{{option_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-defination",
+                    "{{option_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create option",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"size\",\n    \"display_name\": \"Size\",\n    \"metadata_schema_id\": \"876b0b08-f1d3-4f69-a8b1-f2ec4ddadde3\",\n    \"display_overrides\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/option-defination",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-defination"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "create option",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"color\",\n    \"display_name\": \"Color\",\n    \"metadata_schema_id\": \"d0c5081a-0ce4-4a89-b812-31f21e6c25f5\",\n    \"display_overrides\": {}\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/product/option-defination",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "product",
+                        "option-defination"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"message\": \"Option definition created successfully\",\n    \"data\": {\n        \"option\": {\n            \"id\": \"bf56b7b1-1bd7-4906-a6e7-cc2480e2e506\",\n            \"name\": \"color\",\n            \"display_name\": \"Color\",\n            \"metadata_schema_id\": \"d0c5081a-0ce4-4a89-b812-31f21e6c25f5\",\n            \"display_overrides\": {},\n            \"created_at\": \"2025-10-07T20:20:04.612Z\",\n            \"updated_at\": \"2025-10-07T20:20:04.612Z\"\n        }\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "update option",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"color\",\n    \"display_name\": \"color\",\n    \"metadata_schema_id\": \"d0c5081a-0ce4-4a89-b812-31f21e6c25f5\",\n    \"display_overrides\": {}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/option-defination/{{option_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-defination",
+                    "{{option_id}}"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "update option",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"name\": \"color\",\n    \"display_name\": \"color\",\n    \"metadata_schema_id\": \"d0c5081a-0ce4-4a89-b812-31f21e6c25f5\",\n    \"display_overrides\": {}\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/product/option-defination/{{option_id}}",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "product",
+                        "option-defination",
+                        "{{option_id}}"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"message\": \"Option definition updated successfully\",\n    \"data\": {\n        \"option\": {\n            \"id\": \"bf56b7b1-1bd7-4906-a6e7-cc2480e2e506\",\n            \"name\": \"color\",\n            \"display_name\": \"color\",\n            \"metadata_schema_id\": \"d0c5081a-0ce4-4a89-b812-31f21e6c25f5\",\n            \"display_overrides\": {},\n            \"created_at\": \"2025-10-07T20:20:04.612Z\",\n            \"updated_at\": \"2025-10-07T20:24:11.903Z\"\n        }\n    }\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete option",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/option-defination/{{option_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-defination",
+                    "{{option_id}}"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "delete option",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{host}}/product/option-defination/{{option_id}}",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "product",
+                        "option-defination",
+                        "{{option_id}}"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": "",
+                  "header": [],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"message\": \"Option definition deleted successfully\",\n    \"data\": null\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "metaschema",
+          "item": [
+            {
+              "name": "all metaschemas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/metaschema",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "metaschema"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "optionvalue",
+          "item": [
+            {
+              "name": "all option value",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/option-value",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-value"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create option value",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"option_definition_id\": \"3e26963b-2b31-47f8-92ca-8972cb8523d6\",\n    \"value\": \"Red\",\n    \"code\": \"RED\",\n    \"metadata\": {\n        \"hex\": \"#FF0000\",\n        \"label\": \"Red\"\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/option-value",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-value"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update option value",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"option_definition_id\": \"3e26963b-2b31-47f8-92ca-8972cb8523d6\",\n    \"value\": \"Red\",\n    \"code\": \"RED-01\",\n    \"metadata\": {\n        \"hex\": \"#FF0000\",\n        \"label\": \"Red\"\n    },\n    \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/option-value/{{option_value_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-value",
+                    "{{option_value_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete option value",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/option-value/{{option_value_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "option-value",
+                    "{{option_value_id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "product",
+          "item": [
+            {
+              "name": "all product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product"
+                  ],
+                  "query": [
+                    {
+                      "key": "category_ids",
+                      "value": "5e5c22c2-b7e1-4551-be9f-fa11428c7460",
+                      "description": "This fields can accept multiple values by comma(,) separated",
+                      "disabled": true
+                    },
+                    {
+                      "key": "match",
+                      "value": "",
+                      "description": "Ony for now two values are there \"any\" & \"all\"",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "single product",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/{{product_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "{{product_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create product",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Women's sharee cum lahenga\",\n    \"slug\": \"women-sharee-lahenga\",\n    \"description\": \"Soft 100% cotton t-shirt in multiple colors and sizes.\",\n    \"is_active\": true,\n    \"categories\": [\n        \"5e5c22c2-b7e1-4551-be9f-fa11428c7460\"\n    ],\n    // \"media\": [\n    //     {\n    //         \"url\": \"https://cdn.mystore.com/images/tshirt-thumb.webp\",\n    //         \"alt\": \"Men's cotton t-shirt\"\n    //     }\n    // ],\n    \"variants\": [\n        {\n            \"sku\": \"WOMENS-SHAREE-WARE-BLK\",\n            \"price\": 696.23,\n            \"compare_at_price\": 699.0,\n            \"stock_quantity\": 50,\n            \"is_default\": false,\n            \"barcode\": \"8901234567890\",\n            \"weight_value\": 500,\n            \"weight_unit_id\": \"c9385f47-76e0-432e-aca9-78355a9245f1\",\n            \"length_value\": 12,\n            \"length_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"width_value\": 30,\n            \"width_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"height_value\": 2,\n            \"height_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"is_active\": true,\n            \"is_returnable\": true,\n            \"return_in_days\": 7,\n            \"option_value_ids\": [\n                \"41296c66-54e2-4036-b3f2-6c23ae8a4cea\"\n            ]\n            // \"media\": [\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-front.webp\",\n            //         \"alt\": \"Black T-shirt front view\"\n            //     },\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-back.webp\",\n            //         \"alt\": \"Black T-shirt back view\"\n            //     }\n            // ]\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "create product",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"title\": \"Men's Cotton T-Shirt\",\n    \"slug\": \"mens-cotton-tshirt\",\n    \"description\": \"Soft 100% cotton t-shirt in multiple colors and sizes.\",\n    \"is_active\": true,\n    // \"brand_ids\": [\n    //     \"4df59c5a-f98a-4c9a-b56c-df1c44a93710\"\n    // ],\n    \"categories\": [\n        \"5e5c22c2-b7e1-4551-be9f-fa11428c7460\"\n    ],\n    // \"tag_ids\": [\n    //     \"d9c59bb7-b1a1-49f8-a6a0-bb00a9b799f3\"\n    // ],\n    // \"media\": [\n    //     {\n    //         \"url\": \"https://cdn.mystore.com/images/tshirt-thumb.webp\",\n    //         \"alt\": \"Men's cotton t-shirt\"\n    //     }\n    // ],\n    \"variants\": [\n        {\n            \"sku\": \"TSHIRT-BLK-M\",\n            \"price\": 499.0,\n            \"compare_at_price\": 699.0,\n            \"stock_quantity\": 100,\n            \"is_default\": true,\n            \"barcode\": \"8901234567890\",\n            \"weight_value\": 0.25,\n            \"weight_unit_id\": \"c9385f47-76e0-432e-aca9-78355a9245f1\",\n            \"length_value\": 30,\n            \"length_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"width_value\": 20,\n            \"width_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"height_value\": 2,\n            \"height_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"is_active\": true,\n            \"is_returnable\": true,\n            \"return_in_days\": 7,\n            \"option_value_ids\": [\n                {\n                    \"option_value_id\": \"41296c66-54e2-4036-b3f2-6c23ae8a4cea\"\n                }\n                // {\n                //     \"option_value_id\": \"size-medium\"\n                // }\n            ]\n            // \"media\": [\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-front.webp\",\n            //         \"alt\": \"Black T-shirt front view\"\n            //     },\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-back.webp\",\n            //         \"alt\": \"Black T-shirt back view\"\n            //     }\n            // ]\n        }\n    ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{host}}/product",
+                      "host": [
+                        "{{host}}"
+                      ],
+                      "path": [
+                        "product"
+                      ]
+                    }
+                  },
+                  "_postman_previewlanguage": null,
+                  "header": null,
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "update product",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"Men's Cotton T-Shirt\",\n    \"slug\": \"mens-cotton-tshirt\",\n    \"description\": \"Soft 100% cotton t-shirt in multiple colors and sizes.\",\n    \"is_active\": true,\n    // \"brand_ids\": [\n    //     \"4df59c5a-f98a-4c9a-b56c-df1c44a93710\"\n    // ],\n    \"categories\": [\n        \"5e5c22c2-b7e1-4551-be9f-fa11428c7460\"\n    ],\n    // \"tag_ids\": [\n    //     \"d9c59bb7-b1a1-49f8-a6a0-bb00a9b799f3\"\n    // ],\n    // \"media\": [\n    //     {\n    //         \"url\": \"https://cdn.mystore.com/images/tshirt-thumb.webp\",\n    //         \"alt\": \"Men's cotton t-shirt\"\n    //     }\n    // ],\n    \"variants\": [\n        {\n            \"sku\": \"TSHIRT-BLK-M\",\n            \"price\": 499.0,\n            \"compare_at_price\": 699.0,\n            \"stock_quantity\": 100,\n            \"is_default\": true,\n            \"barcode\": \"8901234567890\",\n            \"weight_value\": 0.25,\n            \"weight_unit_id\": \"c9385f47-76e0-432e-aca9-78355a9245f1\",\n            \"length_value\": 30,\n            \"length_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"width_value\": 20,\n            \"width_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"height_value\": 2,\n            \"height_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"is_active\": true,\n            \"is_returnable\": true,\n            \"return_in_days\": 7,\n            \"option_value_ids\": [\n                \"41296c66-54e2-4036-b3f2-6c23ae8a4cea\"\n            ]\n            // \"media\": [\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-front.webp\",\n            //         \"alt\": \"Black T-shirt front view\"\n            //     },\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-back.webp\",\n            //         \"alt\": \"Black T-shirt back view\"\n            //     }\n            // ]\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/{{product_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "{{product_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete product",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/{{product_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "{{product_id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "tag",
+          "item": [
+            {
+              "name": "all tags",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/tag",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "tag"
+                  ],
+                  "query": [
+                    {
+                      "key": "types",
+                      "value": "feature",
+                      "disabled": true
+                    },
+                    {
+                      "key": "display_in_card",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "display_in_pdp",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "searchable",
+                      "value": "true",
+                      "disabled": true
+                    },
+                    {
+                      "key": "visible_to_user",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get tag by id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/tag/{{tag_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "tag",
+                    "{{tag_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "create tag",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"New Arrival\",\n  \"type\": \"marketing\",\n  \"color\": \"#FF9900\",\n  \"priority\": 1,\n  \"config\": {\n    \"display_in_card\": true,\n    \"display_in_pdp\": true,\n    \"searchable\": true,\n    \"visible_to_user\": true\n  }\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/tag",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "tag"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "edit tag",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Best Seller\",\n  \"type\": \"feature\",\n  \"color\": \"#00FFAA\",\n  \"priority\": 2,\n  \"config\": {\n    \"display_in_card\": false,\n    \"display_in_pdp\": true,\n    \"searchable\": false,\n    \"visible_to_user\": true\n  }\n}\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{host}}/product/tag/{{tag_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "tag",
+                    "{{tag_id}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete tag",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{host}}/product/tag/{{tag_id}}",
+                  "host": [
+                    "{{host}}"
+                  ],
+                  "path": [
+                    "product",
+                    "tag",
+                    "{{tag_id}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "item": [
+        {
+          "name": "create address",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"address_type\": \"HOME\",\n    \"custom_label\": null,\n    \"country\": \"India\",\n    \"state\": \"West Bengal\",\n    \"city\": \"Siliguri\",\n    \"pincode\": \"734004\",\n    \"address_line1\": \"Sector V, Salt Lake\",\n    \"address_line2\": null,\n    \"landmark\": \"Near College More\",\n    \"latitude\": 22.5726,\n    \"longitude\": 88.3639,\n    \"name\": \"XYZ CUSTOMER\",\n    \"phone\": \"9876543210\",\n    \"is_default\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/address",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "address"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get address",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/address",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "address"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update address",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"address_type\": \"OTHER\",\n    \"custom_label\": \"HOME2\",\n    \"name\": \"XYZ CUSTOMER TESTING\",\n    \"phone\": \"9876543211\",\n    \"is_default\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/address/{{address_id}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "address",
+                "{{address_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete address",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/address/{{address_id}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "address",
+                "{{address_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "uploads",
+      "item": [
+        {
+          "name": "upload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "ceb5d120-e3d1-480a-a7b7-f434c2aeb52b",
+                  "src": "/home/cr7/Pictures/young-man-casual-style-clothing-white-t-shirt-blue-jeans-white.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/media/upload",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "media",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "uploads",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "uuid": "f058fdf3-6094-4749-a103-1d37f96bf4d9",
+                  "src": [
+                    "/home/cr7/Pictures/70262200_9704568.jpg",
+                    "/home/cr7/Pictures/414685387_11615956.jpg",
+                    "/home/cr7/Pictures/young-man-casual-style-clothing-white-t-shirt-blue-jeans-white.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{host}}/media/uploads",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "media",
+                "uploads"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "media",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/media",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "media"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete media",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/media/{{media_id}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "media",
+                "{{media_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "units",
+      "item": [
+        {
+          "name": "all units",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Men's Cotton T-Shirt\",\n    \"slug\": \"mens-cotton-tshirt\",\n    \"description\": \"Soft 100% cotton t-shirt in multiple colors and sizes.\",\n    \"is_active\": true,\n    // \"brand_ids\": [\n    //     \"4df59c5a-f98a-4c9a-b56c-df1c44a93710\"\n    // ],\n    \"categories\": [\n        \"5e5c22c2-b7e1-4551-be9f-fa11428c7460\"\n    ],\n    // \"tag_ids\": [\n    //     \"d9c59bb7-b1a1-49f8-a6a0-bb00a9b799f3\"\n    // ],\n    // \"media\": [\n    //     {\n    //         \"url\": \"https://cdn.mystore.com/images/tshirt-thumb.webp\",\n    //         \"alt\": \"Men's cotton t-shirt\"\n    //     }\n    // ],\n    \"variants\": [\n        {\n            \"sku\": \"TSHIRT-BLK-M\",\n            \"price\": 499.0,\n            \"compare_at_price\": 699.0,\n            \"stock_quantity\": 100,\n            \"is_default\": true,\n            \"barcode\": \"8901234567890\",\n            \"weight_value\": 0.25,\n            \"weight_unit_id\": \"c9385f47-76e0-432e-aca9-78355a9245f1\",\n            \"length_value\": 30,\n            \"length_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"width_value\": 20,\n            \"width_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"height_value\": 2,\n            \"height_unit_id\": \"8a17f86f-f3d0-4f69-8deb-a4655db47165\",\n            \"is_active\": true,\n            \"is_returnable\": true,\n            \"return_in_days\": 7,\n            \"option_value_ids\": [\n                \"41296c66-54e2-4036-b3f2-6c23ae8a4cea\"\n            ]\n            // \"media\": [\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-front.webp\",\n            //         \"alt\": \"Black T-shirt front view\"\n            //     },\n            //     {\n            //         \"url\": \"https://cdn.mystore.com/images/tshirt-black-back.webp\",\n            //         \"alt\": \"Black T-shirt back view\"\n            //     }\n            // ]\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{host}}/mesurement/unit",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "mesurement",
+                "unit"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "length",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "specific unit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/mesurement/unit/{{unit_id}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "mesurement",
+                "unit",
+                "{{unit_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
